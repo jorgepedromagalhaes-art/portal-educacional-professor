@@ -17,12 +17,14 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  student: router({
+    register: publicProcedure.mutation(async () => {
+      return { success: true, message: "Registration endpoint" };
+    }),
+    login: publicProcedure.mutation(async () => {
+      return { success: true, message: "Login endpoint" };
+    }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

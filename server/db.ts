@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, students, categories, materials, notifications, emailQueue, professorProfile, InsertStudent, InsertCategory, InsertMaterial, InsertNotification, InsertEmailQueue, InsertProfessorProfile } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,159 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Student queries
+export async function getStudentByEmail(email: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(students).where(eq(students.email, email)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getStudentById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(students).where(eq(students.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createStudent(data: InsertStudent) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(students).values(data);
+  return result;
+}
+
+export async function updateStudent(id: number, data: Partial<InsertStudent>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(students).set(data).where(eq(students.id, id));
+}
+
+export async function getAllStudents() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(students).orderBy(students.createdAt);
+}
+
+export async function getApprovedStudents() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(students).where(eq(students.status, "approved"));
+}
+
+// Category queries
+export async function getCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(categories).orderBy(categories.order);
+}
+
+export async function getCategoryById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createCategory(data: InsertCategory) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(categories).values(data);
+  return result;
+}
+
+export async function updateCategory(id: number, data: Partial<InsertCategory>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(categories).set(data).where(eq(categories.id, id));
+}
+
+export async function deleteCategory(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(categories).where(eq(categories.id, id));
+}
+
+// Material queries
+export async function getMaterialsByCategory(categoryId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(materials).where(eq(materials.categoryId, categoryId)).orderBy(materials.publishedAt);
+}
+
+export async function getAllMaterials() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(materials).orderBy(materials.publishedAt);
+}
+
+export async function getMaterialById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(materials).where(eq(materials.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createMaterial(data: InsertMaterial) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(materials).values(data);
+  return result;
+}
+
+export async function updateMaterial(id: number, data: Partial<InsertMaterial>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(materials).set(data).where(eq(materials.id, id));
+}
+
+export async function deleteMaterial(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(materials).where(eq(materials.id, id));
+}
+
+// Email queue queries
+export async function addToEmailQueue(data: InsertEmailQueue) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(emailQueue).values(data);
+}
+
+export async function getPendingEmails() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(emailQueue).where(eq(emailQueue.status, "pending")).limit(100);
+}
+
+export async function updateEmailStatus(id: number, status: "sent" | "failed") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(emailQueue).set({ status, sentAt: new Date() }).where(eq(emailQueue.id, id));
+}
+
+// Notification queries
+export async function createNotification(data: InsertNotification) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(notifications).values(data);
+}
+
+// Professor profile queries
+export async function getProfessorProfile(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(professorProfile).where(eq(professorProfile.userId, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updateProfessorProfile(userId: number, data: Partial<InsertProfessorProfile>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const existing = await getProfessorProfile(userId);
+  if (existing) {
+    await db.update(professorProfile).set(data).where(eq(professorProfile.userId, userId));
+  } else {
+    await db.insert(professorProfile).values({ userId, ...data } as InsertProfessorProfile);
+  }
+}
