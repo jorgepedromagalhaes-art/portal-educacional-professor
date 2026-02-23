@@ -54,3 +54,11 @@
 - [ ] Criar página de apresentação dos resultados
 - [ ] Documentação final
 - [ ] Entrega ao usuário
+
+## Refação Completa - Alterações do Usuário
+- [ ] Gerar novas imagens militares (Exército com mulher, Marinha e Aeronáutica com alunos jovens)
+- [ ] Atualizar schema do banco com novas categorias (Física, Química, Biologia, Inglês, IA)
+- [ ] Reescrever Home.tsx com imagens atualizadas
+- [ ] Reescrever AdminDashboard com novas categorias e campos de redes sociais/blog
+- [ ] Testar todas as funcionalidades
+- [ ] Gerar novo checkpoint com link atualizado

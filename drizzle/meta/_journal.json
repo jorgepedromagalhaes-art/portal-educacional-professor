@@ -15,6 +15,13 @@
       "when": 1771796484974,
       "tag": "0001_oval_black_crow",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1771878969838,
+      "tag": "0002_wakeful_thundra",
+      "breakpoints": true
     }
   ]
 }

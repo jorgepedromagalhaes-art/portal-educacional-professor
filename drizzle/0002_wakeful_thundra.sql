@@ -1,0 +1,1 @@
+ALTER TABLE `professorProfile` ADD `blogUrl` varchar(500);
