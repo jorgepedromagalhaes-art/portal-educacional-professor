@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO students (fullName, email, whatsapp, grade, school, city, passwordHash, status, createdAt, updatedAt) VALUES ('Jorge Pedro Martingil Magalhães', 'jorgepedromagalhaes@gmail.com', '(00) 00000-0000', 'Professor', 'Portal Educacional', 'Admin', '8f51b59841adf48614639877a613ec31:a28dd0b103a649cdd17bebd517c561743d06ac20983e3eda5099f44b51d55ee570caa7d1a60f7b0b265fdf70c22774ce4ba8f057c618f19d5f09799bcfd73afb', 'approved', NOW(), NOW());",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3MXv3rZGKNnsYsp.root --database nZRL8EH33d2EUvAxye9MtC --execute INSERT INTO students (fullName, email, whatsapp, grade, school, city, passwordHash, status, createdAt, updatedAt) VALUES ('Jorge Pedro Martingil Magalhães', 'jorgepedromagalhaes@gmail.com', '(00) 00000-0000', 'Professor', 'Portal Educacional', 'Admin', '8f51b59841adf48614639877a613ec31:a28dd0b103a649cdd17bebd517c561743d06ac20983e3eda5099f44b51d55ee570caa7d1a60f7b0b265fdf70c22774ce4ba8f057c618f19d5f09799bcfd73afb', 'approved', NOW(), NOW());",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 58
+}

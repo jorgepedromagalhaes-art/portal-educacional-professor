@@ -13,6 +13,8 @@ import {
   Settings,
   Mail,
   Download,
+  X,
+  Upload,
 } from "lucide-react";
 
 interface Student {
@@ -79,6 +81,13 @@ export default function AdminDashboard() {
   );
   const [students, setStudents] = useState(MOCK_STUDENTS);
   const [materials, setMaterials] = useState(MOCK_MATERIALS);
+  const [showNewMaterialModal, setShowNewMaterialModal] = useState(false);
+  const [newMaterial, setNewMaterial] = useState({
+    title: "",
+    description: "",
+    category: "Matematica",
+    file: null as File | null,
+  });
 
   const handleLogout = () => {
     setLocation("/");
@@ -102,6 +111,34 @@ export default function AdminDashboard() {
 
   const handleDeleteMaterial = (id: number) => {
     setMaterials(materials.filter((m) => m.id !== id));
+  };
+
+  const handleAddMaterial = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!newMaterial.title || !newMaterial.file) {
+      alert("Por favor, preencha o título e selecione um arquivo");
+      return;
+    }
+
+    const fileSize = (newMaterial.file.size / (1024 * 1024)).toFixed(1);
+    const newMat: Material = {
+      id: materials.length + 1,
+      title: newMaterial.title,
+      category: newMaterial.category,
+      uploadedAt: new Date().toISOString().split("T")[0],
+      fileSize: parseFloat(fileSize),
+    };
+
+    setMaterials([...materials, newMat]);
+    setNewMaterial({
+      title: "",
+      description: "",
+      category: "Matematica",
+      file: null,
+    });
+    setShowNewMaterialModal(false);
+    alert("Material adicionado com sucesso!");
   };
 
   const exportStudents = () => {
@@ -210,7 +247,10 @@ export default function AdminDashboard() {
           <div>
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold text-gray-800">Materiais</h2>
-              <Button className="bg-secondary text-secondary-foreground hover:bg-secondary/90">
+              <Button 
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90"
+                onClick={() => setShowNewMaterialModal(true)}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Novo Material
               </Button>
@@ -351,7 +391,7 @@ export default function AdminDashboard() {
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Nome do Professor
                 </label>
-                <Input type="text" placeholder="Seu nome" />
+                <Input type="text" placeholder="Seu nome" defaultValue="Jorge Pedro Martingil Magalhães" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -381,6 +421,124 @@ export default function AdminDashboard() {
           </Card>
         )}
       </div>
+
+      {/* Modal de Novo Material */}
+      {showNewMaterialModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <Card className="w-full max-w-md p-6">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold text-gray-800">Novo Material</h3>
+              <button
+                onClick={() => setShowNewMaterialModal(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddMaterial} className="space-y-4">
+              {/* Título */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Título do Material *
+                </label>
+                <Input
+                  type="text"
+                  placeholder="Ex: Algebra Basica - Aula 1"
+                  value={newMaterial.title}
+                  onChange={(e) =>
+                    setNewMaterial({ ...newMaterial, title: e.target.value })
+                  }
+                  required
+                />
+              </div>
+
+              {/* Descrição */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Descrição
+                </label>
+                <textarea
+                  placeholder="Descreva o conteúdo do material"
+                  value={newMaterial.description}
+                  onChange={(e) =>
+                    setNewMaterial({ ...newMaterial, description: e.target.value })
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                  rows={3}
+                />
+              </div>
+
+              {/* Categoria */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Categoria *
+                </label>
+                <select
+                  value={newMaterial.category}
+                  onChange={(e) =>
+                    setNewMaterial({ ...newMaterial, category: e.target.value })
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="Matematica">Matematica</option>
+                  <option value="Portugues">Portugues</option>
+                  <option value="Simulados">Simulados</option>
+                  <option value="Provas">Provas</option>
+                </select>
+              </div>
+
+              {/* Upload de Arquivo */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Arquivo PDF *
+                </label>
+                <div className="border-2 border-dashed border-gray-300 rounded-md p-4 text-center hover:border-primary transition">
+                  <input
+                    type="file"
+                    accept=".pdf"
+                    onChange={(e) =>
+                      setNewMaterial({
+                        ...newMaterial,
+                        file: e.target.files?.[0] || null,
+                      })
+                    }
+                    className="hidden"
+                    id="file-input"
+                    required
+                  />
+                  <label htmlFor="file-input" className="cursor-pointer block">
+                    <Upload className="w-8 h-8 text-primary mx-auto mb-2" />
+                    <p className="text-sm text-gray-600">
+                      {newMaterial.file
+                        ? newMaterial.file.name
+                        : "Clique para selecionar um arquivo PDF"}
+                    </p>
+                  </label>
+                </div>
+              </div>
+
+              {/* Botões */}
+              <div className="flex gap-2 pt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => setShowNewMaterialModal(false)}
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  type="submit"
+                  className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
+                >
+                  Adicionar Material
+                </Button>
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }

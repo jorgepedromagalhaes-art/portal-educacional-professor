@@ -1,0 +1,8 @@
+{
+  "query": "INSERT INTO students (fullName, email, whatsapp, grade, school, city, password, status, createdAt, updatedAt) VALUES ('Jorge Pedro Martingil Magalhães', 'jorgepedromagalhaes@gmail.com', '(00) 00000-0000', 'Professor', 'Admin', 'Admin', '$pbkdf2$10000$8b9c5d6e7f8a9b0c1d2e3f4a5b6c7d8e$1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b', 'approved', NOW(), NOW());",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3MXv3rZGKNnsYsp.root --database nZRL8EH33d2EUvAxye9MtC --execute INSERT INTO students (fullName, email, whatsapp, grade, school, city, password, status, createdAt, updatedAt) VALUES ('Jorge Pedro Martingil Magalhães', 'jorgepedromagalhaes@gmail.com', '(00) 00000-0000', 'Professor', 'Admin', 'Admin', '$pbkdf2$10000$8b9c5d6e7f8a9b0c1d2e3f4a5b6c7d8e$1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b', 'approved', NOW(), NOW());",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1054 (42S22) at line 1: Unknown column 'password' in 'field list'"
+  ]
+}
