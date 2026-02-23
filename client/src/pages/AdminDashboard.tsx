@@ -88,6 +88,13 @@ export default function AdminDashboard() {
     category: "Matematica",
     file: null as File | null,
   });
+  const [socialLinks, setSocialLinks] = useState({
+    instagram: "",
+    youtube: "",
+    whatsapp: "",
+    telegram: "",
+    blog: "",
+  });
 
   const handleLogout = () => {
     setLocation("/");
@@ -405,13 +412,54 @@ export default function AdminDashboard() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Redes Sociais
+                  Redes Sociais e Blog
                 </label>
                 <div className="space-y-3">
-                  <Input type="text" placeholder="Instagram URL" />
-                  <Input type="text" placeholder="YouTube URL" />
-                  <Input type="text" placeholder="WhatsApp URL" />
-                  <Input type="text" placeholder="Telegram URL" />
+                  <div>
+                    <label className="text-xs text-gray-600 mb-1 block">Instagram</label>
+                    <Input 
+                      type="text" 
+                      placeholder="https://instagram.com/seu-perfil" 
+                      value={socialLinks.instagram}
+                      onChange={(e) => setSocialLinks({...socialLinks, instagram: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-600 mb-1 block">YouTube</label>
+                    <Input 
+                      type="text" 
+                      placeholder="https://youtube.com/seu-canal" 
+                      value={socialLinks.youtube}
+                      onChange={(e) => setSocialLinks({...socialLinks, youtube: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-600 mb-1 block">WhatsApp</label>
+                    <Input 
+                      type="text" 
+                      placeholder="https://wa.me/seu-numero" 
+                      value={socialLinks.whatsapp}
+                      onChange={(e) => setSocialLinks({...socialLinks, whatsapp: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-600 mb-1 block">Telegram</label>
+                    <Input 
+                      type="text" 
+                      placeholder="https://t.me/seu-usuario" 
+                      value={socialLinks.telegram}
+                      onChange={(e) => setSocialLinks({...socialLinks, telegram: e.target.value})}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-600 mb-1 block">Blog</label>
+                    <Input 
+                      type="text" 
+                      placeholder="https://seu-blog.com" 
+                      value={socialLinks.blog}
+                      onChange={(e) => setSocialLinks({...socialLinks, blog: e.target.value})}
+                    />
+                  </div>
                 </div>
               </div>
               <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
@@ -474,18 +522,23 @@ export default function AdminDashboard() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Categoria *
                 </label>
-                <select
-                  value={newMaterial.category}
-                  onChange={(e) =>
-                    setNewMaterial({ ...newMaterial, category: e.target.value })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                >
-                  <option value="Matematica">Matematica</option>
-                  <option value="Portugues">Portugues</option>
-                  <option value="Simulados">Simulados</option>
-                  <option value="Provas">Provas</option>
-                </select>
+              <select
+                value={newMaterial.category}
+                onChange={(e) =>
+                  setNewMaterial({ ...newMaterial, category: e.target.value })
+                }
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="Matematica">Matematica</option>
+                <option value="Portugues">Portugues</option>
+                <option value="Simulados">Simulados</option>
+                <option value="Provas">Provas</option>
+                <option value="Fisica">Fisica</option>
+                <option value="Quimica">Quimica</option>
+                <option value="Biologia">Biologia</option>
+                <option value="Ingles">Ingles</option>
+                <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+              </select>
               </div>
 
               {/* Upload de Arquivo */}
