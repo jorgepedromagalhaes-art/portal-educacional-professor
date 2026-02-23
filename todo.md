@@ -62,3 +62,12 @@
 - [ ] Reescrever AdminDashboard com novas categorias e campos de redes sociais/blog
 - [ ] Testar todas as funcionalidades
 - [ ] Gerar novo checkpoint com link atualizado
+
+## Alterações Simples - Segunda Rodada
+- [ ] Adicionar botão de Blog nos botões de redes sociais
+- [ ] Incluir ícones de TikTok e Kwai
+- [ ] Em IA: remover "Programação"
+- [ ] Alterar "Soldada Mulher" para "EsSA, EsPCEX"
+- [ ] Alterar "Marinheiro Jovem" para "Aprendizes-Marinheiros, Fuzileiros Navais, Colégio Naval, Escola Naval, EFOMM"
+- [ ] Alterar "Piloto Jovem" para "EpCAR, EEAR, AFA"
+- [ ] Garantir que botões de redes sociais direcionem para URLs configuradas

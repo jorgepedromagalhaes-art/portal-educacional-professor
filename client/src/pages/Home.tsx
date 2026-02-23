@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
-import { Instagram, Youtube, MessageCircle, Send } from "lucide-react";
+import { Instagram, Youtube, MessageCircle, Send, Music, BookOpen } from "lucide-react";
 
 export default function Home() {
   return (
@@ -63,7 +63,7 @@ export default function Home() {
               { icon: "📖", name: "Português", desc: "Literatura, Gramática, Redação" },
               { icon: "🧪", name: "Ciências", desc: "Física, Química, Biologia" },
               { icon: "🌍", name: "Inglês", desc: "Gramática, Conversação, Vocabulário" },
-              { icon: "🤖", name: "IA", desc: "Inteligência Artificial, Programação" },
+              { icon: "🤖", name: "IA", desc: "Inteligência Artificial" },
             ].map((disciplina) => (
               <div key={disciplina.name} className="bg-sky-50 p-6 rounded-lg border-2 border-sky-200 hover:border-amber-400 transition">
                 <div className="text-4xl mb-3">{disciplina.icon}</div>
@@ -89,17 +89,17 @@ export default function Home() {
             {[
               {
                 title: "Exército Brasileiro",
-                subtitle: "Soldada Mulher",
+                subtitle: "EsSA, EsPCEX",
                 image: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/lHHZnaerlOFNGZK5yflziW-img-2_1771878940000_na1fn_bWlsaXRhci1leGVyY2l0by1tdWxoZXI.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94L2xISFpuYWVybE9GTkdaSzV5Zmx6aVctaW1nLTJfMTc3MTg3ODk0MDAwMF9uYTFmbl9iV2xzYVhSaGNpMWxlR1Z5WTJsMGJ5MXRkV3hvWlhJLmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vnQov3Te8-GwqUupiSYK58nH~kwK0lT3O6MOzqtL-M8JMXU6p4cD0YfPuaMU1yPleRByVMNfKmTIFELOruDBSz2PIzOvlj1~mr2eSZD1lf9-2VkzYyYo0HhykRhPjBWU~PUjRZ1gsTBmluJLmHaVWGgieNPKlMhipEOvSnKUM4U7tzlfrCM6O9sHvO~LDCtZoEa1RklS6sQ5opQUfxEEYu2I58V5G~TsPj0RldLZfWE9j4X1pImTHS6ph9wzOFEY-qvuTsfb9mDX3pLLKD1wKv-lrl~gz26OYxt~FBjTXMHkxU1Y2WGJjijjBLlt5N39wz6izSsX328zUjmR2iZlwA__"
               },
               {
                 title: "Marinha do Brasil",
-                subtitle: "Marinheiro Jovem",
+                subtitle: "Aprendizes-Marinheiros, Fuzileiros Navais, Colégio Naval, Escola Naval, EFOMM",
                 image: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/lHHZnaerlOFNGZK5yflziW-img-3_1771878939000_na1fn_bWlsaXRhci1tYXJpbmhhLWpvdmVt.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94L2xISFpuYWVybE9GTkdaSzV5Zmx6aVctaW1nLTNfMTc3MTg3ODkzOTAwMF9uYTFmbl9iV2xzYVhSaGNpMXRZWEpwYm1oaExXcHZkbVZ0LmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=MypYipuG~~XmtLsKfpYd8QxyIeqZleASttX47TQuYK4mnvVP8275XFMHizl6br-~~JFbowuGBsgYp7cHC9eBULN65nVKfQhkJygAfoew1hii3h0ZgFQvVtnJ5lxk-JsAkl0iTye4epEzh4uBMM5Jh4KXfxz-CwrPFDNZxcZfKmZun4swwh06jCZZQOTfROFZ0gQGlOSARyKVmAtJ9jkCv8DJOSOJbd6tV0HUuU77-lDQPJoyxWppluAt-RkVZcE0WSq8Xr5ORju3oLC03obkMQl97-O6g4UTuKuqHJjhGJHJ8ScvEJWxUsWaTsza7ZUexM20A507H-oB7CRvTmW-hA__"
               },
               {
                 title: "Força Aérea Brasileira",
-                subtitle: "Piloto Jovem",
+                subtitle: "EpCAR, EEAR, AFA",
                 image: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/lHHZnaerlOFNGZK5yflziW-img-4_1771878938000_na1fn_bWlsaXRhci1hZXJvbmF1dGljYS1qb3ZlbQ.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94L2xISFpuYWVybE9GTkdaSzV5Zmx6aVctaW1nLTRfMTc3MTg3ODkzODAwMF9uYTFmbl9iV2xzYVhSaGNpMWhaWEp2Ym1GMWRHbGpZUzFxYjNabGJRLmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Go6zx2goyb7zWZsRu1Ijox2hETQdnlDOc2sM4KTBQ19Wm-ZFH-IMZbzkwZgmBXUPI~Gbau7uel7kQorPOfI75biG2F8~Ttc65be-0knsCXFkBTHQRzj5jVRx-xu5R1v1Pp6KNvtwOKJgmg6mrQvjD586SzSV2JbJ2s7f4SmNLjyskg7JvwPYA0BkSQ8CEBRkdpWb81d-kA3WXOnR6mw8FrnvC8YjW7vbJUjuUZpxgwcXJ5pWjK9ivzJYqL76uz26Gl~LpjgWCEc4ALrQoHqfgeEfMq1sSMUYDUOOpn-LoN2FNAlmEjTxOtfuOwCUeBc-FR2gBLjklqRhS-GO0NPYAA__"
               },
             ].map((forca) => (
@@ -107,7 +107,7 @@ export default function Home() {
                 <img src={forca.image} alt={forca.title} className="w-full h-80 object-cover" />
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-sky-900 mb-2">{forca.title}</h3>
-                  <p className="text-gray-600">{forca.subtitle}</p>
+                  <p className="text-gray-600 text-sm">{forca.subtitle}</p>
                 </div>
               </div>
             ))}
@@ -121,17 +121,26 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-8">Conecte-se Conosco</h2>
           <p className="mb-8 text-lg">Siga nossas redes sociais para atualizações e conteúdos extras</p>
           <div className="flex justify-center gap-6 flex-wrap">
-            <a href="#" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition">
+            <a href="#" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition" title="Instagram">
               <Instagram size={32} />
             </a>
-            <a href="#" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition">
+            <a href="#" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition" title="YouTube">
               <Youtube size={32} />
             </a>
-            <a href="#" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition">
+            <a href="#" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition" title="WhatsApp">
               <MessageCircle size={32} />
             </a>
-            <a href="#" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition">
+            <a href="#" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition" title="Telegram">
               <Send size={32} />
+            </a>
+            <a href="#" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
+              <Music size={32} />
+            </a>
+            <a href="#" className="bg-purple-600 hover:bg-purple-700 p-4 rounded-full transition" title="Kwai">
+              <Music size={32} />
+            </a>
+            <a href="#" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Blog">
+              <BookOpen size={32} />
             </a>
           </div>
         </div>
