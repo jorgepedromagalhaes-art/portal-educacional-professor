@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLocation } from "wouter";
@@ -5,6 +6,25 @@ import { Mail, Phone, BookOpen, Users, Award, Zap } from "lucide-react";
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const [activeImageTab, setActiveImageTab] = useState(0);
+
+  const militaryImages = [
+    {
+      url: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/6ZLP9fS4ApZNxjswxiqbje-img-2_1771876846000_na1fn_bWlsaXRhci1leGVyY2l0bw.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94LzZaTFA5ZlM0QXBaTnhqc3d4aXFiamUtaW1nLTJfMTc3MTg3Njg0NjAwMF9uYTFmbl9iV2xzYVhSaGNpMWxlR1Z5WTJsMGJ3LmpwZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE5MjAsaF8xOTIwL2Zvcm1hdCx3ZWJwL3F1YWxpdHkscV84MCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=V2to8h7NWjJRT1h5j9hS-QBr4EX8cq62HXLs0oE8AEcpGeXwQevjrL0Re6gI1mCNonc7vrNSPNakMhvfowdxjOyQIBQpXfgNswpExFhLYV0vOa3wZTQiEvIsDxXzuR1I7bkGDYJQKINjLG-Orh4lgeIqP200KCL8OVm1hZn8UnrXTC188NrAzM1~GCq7zRuUtTeeyY9cO0BS3sB4pIHZAyVp7Rg4YF9K~cKiR2d9YvsVwK3UNieNnOevfZn4-uViWWHnkOeUVyOoMO1He4MzzkQWasL~80YYGAD7nwhKb84TZoCn3TMSodS4EhLj8GafhlARf4-82YiLzF3hg3WUw__",
+      name: "Exército Brasileiro",
+      title: "Soldado do Exército"
+    },
+    {
+      url: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/6ZLP9fS4ApZNxjswxiqbje-img-3_1771876842000_na1fn_bWlsaXRhci1tYXJpbmhh.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94LzZaTFA5ZlM0QXBaTnhqc3d4aXFiamUtaW1nLTNfMTc3MTg3Njg0MjAwMF9uYTFmbl9iV2xzYVhSaGNpMXRZWEpwYm1oaC5qcGc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vcrzkOkoVhOtMkLjMfV9XtHJ~8-aT~fHpwIL7tnyv~9-nwszGp272Fn71qmf5Xq3RDuQ8rNpTtQvuBOEHtT3FxauU4Gvj5mgRZjU~pFl-UPg9fPS5jVbR69J6oNVyuVnOfPdHSE-8yMI6WRs7mF0hquW9bzi6opdRkcvnf~7It883WAKeAm4hKHTXjFsMF5S-84BvWPJcA2rsaFxfu3d~9cu-cJGxzhfB8jcAqsp-jBAVikYtnw2Q3gXzAz3Q5wokhZLsdP9jzmVpVOilbalEd5Un3GYzxrQ5Ed3sMmJM9LkpnHudvqvJ4EPiib6h-pWvSqDmV4ciGyNNtiw2X4stQ__",
+      name: "Marinha do Brasil",
+      title: "Marinheiro"
+    },
+    {
+      url: "https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/6ZLP9fS4ApZNxjswxiqbje-img-4_1771876846000_na1fn_bWlsaXRhci1hZXJvbmF1dGljYQ.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94LzZaTFA5ZlM0QXBaTnhqc3d4aXFiamUtaW1nLTRfMTc3MTg3Njg0NjAwMF9uYTFmbl9iV2xzYVhSaGNpMWhaWEp2Ym1GMWRHbGpZUS5qcGc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xOTIwLGhfMTkyMC9mb3JtYXQsd2VicC9xdWFsaXR5LHFfODAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTg3NjE2MDB9fX1dfQ__&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=PVGF5LlTBLUHnKABH5hs0wj988ej0K~EvBDJcLG8PxJ1jYbtDUmAtGEvHyUDetRGw-m79vued2orYYRXX9TJvW4FxX50mtFSK-DYft8zL8JHcQ~lPXUYmtf-dRWSkHLrd76ISrPtSzUjiDnYYKFEqpdh1Viw6bNOXRtwXGaDLAUbGQ~Mjx19nuIVji-WGvDC~57kVmNHkJw1dppSwKuZbNOxQUJgyHoUxFajk7aF1loLP6~Ts5UgHjtsr2VbTFgleU8e7SGNT1MRm-uGlY-VrmIcbd9XdBO8g5XXsBZ-PweIxV9bAQHZCa97ZezUa~dpCC4jYJpVu1yk-U~3jQt4oQ__",
+      name: "Força Aérea Brasileira",
+      title: "Piloto"
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -30,7 +50,7 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* Hero Section with Student Image */}
       <section className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground py-20">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -49,14 +69,12 @@ export default function Home() {
                 Acessar Materiais
               </Button>
             </div>
-            <div className="bg-white/10 rounded-lg p-8 backdrop-blur-sm">
-              <div className="text-center">
-                <div className="w-40 h-40 bg-white/20 rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <Users size={80} />
-                </div>
-                <h2 className="text-2xl font-bold mb-2">Seu Professor</h2>
-                <p className="opacity-90">Dedicado ao seu aprendizado</p>
-              </div>
+            <div className="rounded-lg overflow-hidden shadow-2xl">
+              <img 
+                src="https://private-us-east-1.manuscdn.com/sessionFile/48UIyULI884HJlaE79joQY/sandbox/6ZLP9fS4ApZNxjswxiqbje-img-1_1771876846000_na1fn_ZXN0dWRhbnRlcy1lc3R1ZGFuZG8.jpg?x-oss-process=image/resize,w_1920,h_1920/format,webp/quality,q_80&Expires=1798761600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvNDhVSXlVTEk4ODRISmxhRTc5am9RWS9zYW5kYm94LzZaTFA5ZlM0QXBaTnhqc3d4aXFiamUtaW1nLTFfMTc3MTg3Njg0NjAwMF9uYTFmbl9aWE4wZFdSaGJuUmxjeTFsYzNSMVpHRnVaRzguanBnP3gtb3NzLXByb2Nlc3M9aW1hZ2UvcmVzaXplLHdfMTkyMCxoXzE5MjAvZm9ybWF0LHdlYnAvcXVhbGl0eSxxXzgwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzk4NzYxNjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=Cr1B9TkM4f6xKD0KB~tXEF9ZJv6MqXE0KR23xTxBORh65tKHL-drAEQORjPLsIFuv2OWf5uXi4stDstQgb0F4~sPGVtuYeidvhptvGWc9MRhgxywcrUJYydHfYCZ45w7FymU6-i1ImYQfU08UR87vVL-7k1kd3CbPzYDZorp8G5~V6l5796XGwd3~QY~wdTIowahhv9dCsNxAXSTVriIjZWCSG~fsBnS-VsRye4ktwJ9uvPjpH7GbzggMAH5Yi~3BpaTtnKh5FxBFtFwng0izamFzdTXlzksxZmpXxRMUyqXW3Ijq~u6Nb90Hh1hEU2ohKllKFt43RUkos6Df-RDwQ__"
+                alt="Alunos estudando"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
@@ -110,8 +128,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Military Forces Section */}
       <section className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <h2 className="text-4xl font-bold text-center mb-12 text-primary">
+            Preparação para Carreira Militar
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {militaryImages.map((military, idx) => (
+              <Card 
+                key={idx}
+                className={`overflow-hidden cursor-pointer transition transform hover:scale-105 ${
+                  activeImageTab === idx ? "ring-4 ring-secondary" : ""
+                }`}
+                onClick={() => setActiveImageTab(idx)}
+              >
+                <img 
+                  src={military.url}
+                  alt={military.name}
+                  className="w-full h-64 object-cover"
+                />
+                <div className="p-4 bg-white">
+                  <h3 className="font-bold text-primary">{military.name}</h3>
+                  <p className="text-sm text-gray-600">{military.title}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+          <div className="text-center">
+            <p className="text-lg text-gray-700 max-w-2xl mx-auto">
+              Prepare-se para uma carreira de excelência nas Forças Armadas Brasileiras. 
+              Nossos materiais cobrem conteúdos essenciais para concursos militares e formação profissional.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12 text-primary">
             Por Que Usar Este Portal?
@@ -147,7 +201,7 @@ export default function Home() {
       </section>
 
       {/* Social Links Section */}
-      <section className="py-16">
+      <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12 text-primary">
             Conecte-se Conosco
@@ -203,7 +257,7 @@ export default function Home() {
             className="bg-secondary text-secondary-foreground hover:bg-secondary/90 text-lg px-8 py-6"
             onClick={() => setLocation("/register")}
           >
-            Fazer Cadastro Agora
+            Cadastre-se Agora
           </Button>
         </div>
       </section>
@@ -211,8 +265,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-gray-900 text-gray-300 py-8">
         <div className="container mx-auto px-4 text-center">
-          <p>&copy; 2024 Portal Educacional. Todos os direitos reservados.</p>
-          <p className="mt-2 text-sm">Desenvolvido com dedicação ao aprendizado</p>
+          <p>&copy; 2024 Portal Educacional do Professor. Todos os direitos reservados.</p>
+          <p className="text-sm mt-2">Desenvolvido com dedicação ao aprendizado</p>
         </div>
       </footer>
     </div>
