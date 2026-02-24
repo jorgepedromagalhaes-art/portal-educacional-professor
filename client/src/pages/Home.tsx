@@ -134,9 +134,7 @@ export default function Home() {
               <Send size={32} />
             </a>
             <a href="#" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.68v13.67a2.4 2.4 0 1 1-2.4-2.4c.18 0 .37 0 .55.03V9.5a6.5 6.5 0 0 0-.55-.05A6.56 6.56 0 1 0 17.6 13.08v-3.39a8.32 8.32 0 0 0 2-1z"/>
-              </svg>
+              <img src="/tiktok-logo.webp" alt="TikTok" className="w-8 h-8" />
             </a>
             <a href="#" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Kwai">
               <img src="/kwai-logo.webp" alt="Kwai" className="w-8 h-8" />
