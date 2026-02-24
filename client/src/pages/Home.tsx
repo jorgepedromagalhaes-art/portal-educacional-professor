@@ -134,12 +134,16 @@ export default function Home() {
               <Send size={32} />
             </a>
             <a href="#" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
-              <Music size={32} />
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.68v13.67a2.4 2.4 0 1 1-2.4-2.4c.18 0 .37 0 .55.03V9.5a6.5 6.5 0 0 0-.55-.05A6.56 6.56 0 1 0 17.6 13.08v-3.39a8.32 8.32 0 0 0 2-1z"/>
+              </svg>
             </a>
-            <a href="#" className="bg-purple-600 hover:bg-purple-700 p-4 rounded-full transition" title="Kwai">
-              <Music size={32} />
+            <a href="#" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Kwai">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+              </svg>
             </a>
-            <a href="#" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Blog">
+            <a href="#" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
               <BookOpen size={32} />
             </a>
           </div>
