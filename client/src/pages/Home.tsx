@@ -153,8 +153,8 @@ export default function Home() {
             <a href={professorProfile?.tiktok || '#'} target="_blank" rel="noopener noreferrer" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
               <img src="/tiktok-logo.png" alt="TikTok" className="w-8 h-8" />
             </a>
-            <a href={professorProfile?.kwai || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Kwai">
-              <img src="/kwai-logo.webp" alt="Kwai" className="w-8 h-8" />
+            <a href={professorProfile?.kwai || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition flex items-center justify-center" title="Kwai">
+              <img src="/kwai-logo.webp" alt="Kwai" className="w-10 h-10 object-contain" />
             </a>
             <a href={professorProfile?.blog || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
               <BookOpen size={32} />

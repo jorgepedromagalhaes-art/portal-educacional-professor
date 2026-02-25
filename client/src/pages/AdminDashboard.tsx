@@ -54,6 +54,8 @@ export default function AdminDashboard() {
     youtube: "",
     whatsapp: "",
     telegram: "",
+    tiktok: "",
+    kwai: "",
     blog: "",
   });
 
@@ -394,6 +396,28 @@ export default function AdminDashboard() {
                       placeholder="https://t.me/seu-usuario"
                       value={professorInfo.telegram}
                       onChange={(e) => setProfessorInfo({ ...professorInfo, telegram: e.target.value })}
+                      className="w-full border border-gray-300 rounded px-3 py-2"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">TikTok</label>
+                    <input
+                      type="url"
+                      placeholder="https://tiktok.com/@seu-usuario"
+                      value={professorInfo.tiktok}
+                      onChange={(e) => setProfessorInfo({ ...professorInfo, tiktok: e.target.value })}
+                      className="w-full border border-gray-300 rounded px-3 py-2"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Kwai</label>
+                    <input
+                      type="url"
+                      placeholder="https://kwai.com/seu-usuario"
+                      value={professorInfo.kwai}
+                      onChange={(e) => setProfessorInfo({ ...professorInfo, kwai: e.target.value })}
                       className="w-full border border-gray-300 rounded px-3 py-2"
                     />
                   </div>
