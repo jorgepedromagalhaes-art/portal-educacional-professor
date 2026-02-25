@@ -1,8 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { Instagram, Youtube, MessageCircle, Send, BookOpen } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [professorProfile, setProfessorProfile] = useState<any>(null);
+
+  useEffect(() => {
+    // Aqui você pode buscar o perfil do professor da API
+    // Por enquanto, usaremos valores padrão
+    setProfessorProfile({
+      instagram: '#',
+      youtube: '#',
+      whatsapp: '#',
+      telegram: '#',
+      tiktok: '#',
+      kwai: '#',
+      blog: '#'
+    });
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-white">
       {/* Header */}
@@ -121,25 +138,25 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-8">Conecte-se Conosco</h2>
           <p className="mb-8 text-lg">Siga nossas redes sociais para atualizações e conteúdos extras</p>
           <div className="flex justify-center gap-6 flex-wrap">
-            <a href="#" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition" title="Instagram">
+            <a href={professorProfile?.instagram || '#'} target="_blank" rel="noopener noreferrer" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition" title="Instagram">
               <Instagram size={32} />
             </a>
-            <a href="#" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition" title="YouTube">
+            <a href={professorProfile?.youtube || '#'} target="_blank" rel="noopener noreferrer" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition" title="YouTube">
               <Youtube size={32} />
             </a>
-            <a href="#" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition" title="WhatsApp">
+            <a href={professorProfile?.whatsapp || '#'} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition" title="WhatsApp">
               <MessageCircle size={32} />
             </a>
-            <a href="#" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition" title="Telegram">
+            <a href={professorProfile?.telegram || '#'} target="_blank" rel="noopener noreferrer" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition" title="Telegram">
               <Send size={32} />
             </a>
-            <a href="#" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
-              <img src="/tiktok-logo.webp" alt="TikTok" className="w-8 h-8" />
+            <a href={professorProfile?.tiktok || '#'} target="_blank" rel="noopener noreferrer" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
+              <img src="/tiktok-logo.png" alt="TikTok" className="w-8 h-8" />
             </a>
-            <a href="#" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Kwai">
+            <a href={professorProfile?.kwai || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition" title="Kwai">
               <img src="/kwai-logo.webp" alt="Kwai" className="w-8 h-8" />
             </a>
-            <a href="#" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
+            <a href={professorProfile?.blog || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
               <BookOpen size={32} />
             </a>
           </div>
