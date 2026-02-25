@@ -154,7 +154,7 @@ export default function Home() {
               <img src="/tiktok-logo.png" alt="TikTok" className="w-8 h-8" />
             </a>
             <a href={professorProfile?.kwai || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition flex items-center justify-center" title="Kwai">
-              <img src="/kwai-logo.webp" alt="Kwai" className="w-10 h-10 object-contain" />
+              <img src="/kwai-logo.webp" alt="Kwai" className="w-10 h-10 object-contain" style={{backgroundColor: '#f8f7f7'}} />
             </a>
             <a href={professorProfile?.blog || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
               <BookOpen size={32} />
