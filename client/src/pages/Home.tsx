@@ -4,25 +4,16 @@ import { Instagram, Youtube, MessageCircle, Send, BookOpen, Star } from "lucide-
 import { useEffect, useState } from "react";
 
 const testimonials = [
-  // EsSA (Exército)
-  {
-    name: "Carlos Alberto Silva",
-    force: "EsSA - Exército Brasileiro",
-    year: "2024",
-    testimonial: "Graças ao Professor Jorge, consegui ser aprovado na EsSA! Suas aulas de Matemática foram fundamentais para meu sucesso. Recomendo muito!",
-    image: "👨‍🎓"
-  },
+  // EsPCEX (Exército)
   {
     name: "Fernanda Costa Oliveira",
     force: "EsPCEX - Exército Brasileiro",
-    year: "2024",
     testimonial: "As aulas de Física do Professor Jorge me prepararam perfeitamente para a EsPCEX. Consegui passar em primeiro lugar na minha turma!",
     image: "👩‍🎓"
   },
   {
     name: "Lucas Martins Pereira",
     force: "EsSA - Exército Brasileiro",
-    year: "2023",
     testimonial: "Excelente professor! Sua metodologia de ensino é muito clara e objetiva. Consegui minha aprovação na EsSA graças ao seu dedicado acompanhamento.",
     image: "👨‍🎓"
   },
@@ -30,44 +21,44 @@ const testimonials = [
   {
     name: "Beatriz Rodrigues Santos",
     force: "EEAR - Força Aérea Brasileira",
-    year: "2024",
     testimonial: "Professor Jorge é um excelente educador! Suas aulas de Química foram decisivas para minha aprovação na EEAR. Muito obrigada!",
     image: "👩‍🎓"
   },
   {
     name: "Rafael Gonçalves Lima",
     force: "AFA - Força Aérea Brasileira",
-    year: "2023",
     testimonial: "Aprovado na AFA! O Professor Jorge me ajudou a dominar conteúdos difíceis com uma didática incrível. Recomendo para todos!",
     image: "👨‍🎓"
   },
   {
     name: "Amanda Ferreira Alves",
     force: "EEAR - Força Aérea Brasileira",
-    year: "2024",
     testimonial: "As aulas de Inglês e Física do Professor Jorge foram essenciais para minha aprovação na EEAR. Muito grato pela paciência e dedicação!",
     image: "👩‍🎓"
   },
   // Marinha
   {
-    name: "João Pedro Barbosa",
-    force: "Escola Naval - Marinha do Brasil",
-    year: "2024",
-    testimonial: "Consegui minha aprovação na Escola Naval com o apoio do Professor Jorge. Suas aulas são práticas e muito bem estruturadas. Recomendo!",
-    image: "👨‍🎓"
-  },
-  {
     name: "Mariana Souza Dias",
     force: "EFOMM - Marinha Mercante",
-    year: "2023",
     testimonial: "Professor Jorge é dedicado e comprometido com o sucesso de seus alunos. Fui aprovada na EFOMM e devo muito a ele!",
     image: "👩‍🎓"
   },
   {
     name: "Gustavo Mendes Costa",
     force: "Colégio Naval - Marinha do Brasil",
-    year: "2024",
     testimonial: "Excelente professor! Sua metodologia e dedicação me ajudaram a passar no Colégio Naval. Muito obrigado por tudo!",
+    image: "👨‍🎓"
+  },
+  {
+    name: "Diego Silva Santos",
+    force: "Fuzileiros Navais - Marinha do Brasil",
+    testimonial: "Professor Jorge me preparou muito bem para os Fuzileiros Navais! Suas aulas de Condição Física e Conhecimentos Gerais foram essenciais!",
+    image: "👨‍🎓"
+  },
+  {
+    name: "Thiago Oliveira Rocha",
+    force: "Aprendiz Marinheiro - Marinha do Brasil",
+    testimonial: "Muito obrigado Professor Jorge! Suas aulas me ajudaram a passar no concurso de Aprendiz Marinheiro. Recomendo muito seu trabalho!",
     image: "👨‍🎓"
   }
 ];
@@ -246,7 +237,6 @@ export default function Home() {
                   <div>
                     <h3 className="font-bold text-sky-900">{testimonial.name}</h3>
                     <p className="text-sm text-sky-700 font-semibold">{testimonial.force}</p>
-                    <p className="text-xs text-gray-500">Aprovado em {testimonial.year}</p>
                   </div>
                 </div>
                 <div className="flex gap-1 mb-3">
