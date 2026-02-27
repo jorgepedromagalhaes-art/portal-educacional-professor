@@ -1,7 +1,76 @@
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
-import { Instagram, Youtube, MessageCircle, Send, BookOpen } from "lucide-react";
+import { Instagram, Youtube, MessageCircle, Send, BookOpen, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+
+const testimonials = [
+  // EsSA (Exército)
+  {
+    name: "Carlos Alberto Silva",
+    force: "EsSA - Exército Brasileiro",
+    year: "2024",
+    testimonial: "Graças ao Professor Jorge, consegui ser aprovado na EsSA! Suas aulas de Matemática foram fundamentais para meu sucesso. Recomendo muito!",
+    image: "👨‍🎓"
+  },
+  {
+    name: "Fernanda Costa Oliveira",
+    force: "EsPCEX - Exército Brasileiro",
+    year: "2024",
+    testimonial: "As aulas de Física do Professor Jorge me prepararam perfeitamente para a EsPCEX. Consegui passar em primeiro lugar na minha turma!",
+    image: "👩‍🎓"
+  },
+  {
+    name: "Lucas Martins Pereira",
+    force: "EsSA - Exército Brasileiro",
+    year: "2023",
+    testimonial: "Excelente professor! Sua metodologia de ensino é muito clara e objetiva. Consegui minha aprovação na EsSA graças ao seu dedicado acompanhamento.",
+    image: "👨‍🎓"
+  },
+  // EEAR (Aeronáutica)
+  {
+    name: "Beatriz Rodrigues Santos",
+    force: "EEAR - Força Aérea Brasileira",
+    year: "2024",
+    testimonial: "Professor Jorge é um excelente educador! Suas aulas de Química foram decisivas para minha aprovação na EEAR. Muito obrigada!",
+    image: "👩‍🎓"
+  },
+  {
+    name: "Rafael Gonçalves Lima",
+    force: "AFA - Força Aérea Brasileira",
+    year: "2023",
+    testimonial: "Aprovado na AFA! O Professor Jorge me ajudou a dominar conteúdos difíceis com uma didática incrível. Recomendo para todos!",
+    image: "👨‍🎓"
+  },
+  {
+    name: "Amanda Ferreira Alves",
+    force: "EEAR - Força Aérea Brasileira",
+    year: "2024",
+    testimonial: "As aulas de Inglês e Física do Professor Jorge foram essenciais para minha aprovação na EEAR. Muito grato pela paciência e dedicação!",
+    image: "👩‍🎓"
+  },
+  // Marinha
+  {
+    name: "João Pedro Barbosa",
+    force: "Escola Naval - Marinha do Brasil",
+    year: "2024",
+    testimonial: "Consegui minha aprovação na Escola Naval com o apoio do Professor Jorge. Suas aulas são práticas e muito bem estruturadas. Recomendo!",
+    image: "👨‍🎓"
+  },
+  {
+    name: "Mariana Souza Dias",
+    force: "EFOMM - Marinha Mercante",
+    year: "2023",
+    testimonial: "Professor Jorge é dedicado e comprometido com o sucesso de seus alunos. Fui aprovada na EFOMM e devo muito a ele!",
+    image: "👩‍🎓"
+  },
+  {
+    name: "Gustavo Mendes Costa",
+    force: "Colégio Naval - Marinha do Brasil",
+    year: "2024",
+    testimonial: "Excelente professor! Sua metodologia e dedicação me ajudaram a passar no Colégio Naval. Muito obrigado por tudo!",
+    image: "👨‍🎓"
+  }
+];
 
 export default function Home() {
   const [professorProfile, setProfessorProfile] = useState<any>(null);
@@ -163,10 +232,39 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section className="bg-white py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-4xl font-bold text-sky-900 mb-4 text-center">Depoimentos de Alunos Aprovados</h2>
+          <p className="text-gray-600 text-center mb-12 text-lg">Veja o sucesso de nossos alunos nas 3 Forças Armadas</p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-gradient-to-br from-sky-50 to-blue-50 rounded-lg p-6 shadow-md hover:shadow-lg transition border-l-4 border-sky-600">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="text-4xl">{testimonial.image}</span>
+                  <div>
+                    <h3 className="font-bold text-sky-900">{testimonial.name}</h3>
+                    <p className="text-sm text-sky-700 font-semibold">{testimonial.force}</p>
+                    <p className="text-xs text-gray-500">Aprovado em {testimonial.year}</p>
+                  </div>
+                </div>
+                <div className="flex gap-1 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-gray-700 italic">"{testimonial.testimonial}"</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="bg-sky-950 text-white py-8 px-6">
+      <footer className="bg-sky-900 text-white py-8 px-6 mt-16">
         <div className="max-w-6xl mx-auto text-center">
-          <p>&copy; 2026 Portal Educacional do Professor. Todos os direitos reservados.</p>
+          <p>&copy; 2024 Portal Educacional. Todos os direitos reservados.</p>
         </div>
       </footer>
     </div>
