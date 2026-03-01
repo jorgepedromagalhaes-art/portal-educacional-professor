@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
 import { Instagram, Youtube, MessageCircle, Send, BookOpen, Star } from "lucide-react";
-import { useEffect, useState } from "react";
+import { trpc } from "@/lib/trpc";
 
 const testimonials = [
   // Exército
@@ -64,21 +64,8 @@ const testimonials = [
 ];
 
 export default function Home() {
-  const [professorProfile, setProfessorProfile] = useState<any>(null);
-
-  useEffect(() => {
-    // Aqui você pode buscar o perfil do professor da API
-    // Por enquanto, usaremos valores padrão
-    setProfessorProfile({
-      instagram: '#',
-      youtube: '#',
-      whatsapp: '#',
-      telegram: '#',
-      tiktok: '#',
-      kwai: '#',
-      blog: '#'
-    });
-  }, []);
+  const { data: professorProfile } = trpc.professor.getProfile.useQuery();
+  const { data: materials } = trpc.professor.getMaterials.useQuery();
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -198,27 +185,13 @@ export default function Home() {
           <h2 className="text-3xl font-bold mb-8">Conecte-se Conosco</h2>
           <p className="mb-8 text-lg">Siga nossas redes sociais para atualizações e conteúdos extras</p>
           <div className="flex justify-center gap-6 flex-wrap">
-            <a href={professorProfile?.instagram || '#'} target="_blank" rel="noopener noreferrer" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition" title="Instagram">
-              <Instagram size={32} />
-            </a>
-            <a href={professorProfile?.youtube || '#'} target="_blank" rel="noopener noreferrer" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition" title="YouTube">
-              <Youtube size={32} />
-            </a>
-            <a href={professorProfile?.whatsapp || '#'} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition" title="WhatsApp">
-              <MessageCircle size={32} />
-            </a>
-            <a href={professorProfile?.telegram || '#'} target="_blank" rel="noopener noreferrer" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition" title="Telegram">
-              <Send size={32} />
-            </a>
-            <a href={professorProfile?.tiktok || '#'} target="_blank" rel="noopener noreferrer" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok">
-              <img src="/tiktok-logo.png" alt="TikTok" className="w-8 h-8" />
-            </a>
-            <a href={professorProfile?.kwai || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition flex items-center justify-center" title="Kwai">
-              <img src="/kwai-logo.webp" alt="Kwai" className="w-10 h-10 object-contain" style={{backgroundColor: '#f8f7f7'}} />
-            </a>
-            <a href={professorProfile?.blog || '#'} target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog">
-              <BookOpen size={32} />
-            </a>
+            {professorProfile?.instagramUrl && <a href={professorProfile.instagramUrl} target="_blank" rel="noopener noreferrer" className="bg-pink-500 hover:bg-pink-600 p-4 rounded-full transition" title="Instagram"><Instagram size={32} /></a>}
+            {professorProfile?.youtubeUrl && <a href={professorProfile.youtubeUrl} target="_blank" rel="noopener noreferrer" className="bg-red-600 hover:bg-red-700 p-4 rounded-full transition" title="YouTube"><Youtube size={32} /></a>}
+            {professorProfile?.whatsappUrl && <a href={professorProfile.whatsappUrl} target="_blank" rel="noopener noreferrer" className="bg-green-500 hover:bg-green-600 p-4 rounded-full transition" title="WhatsApp"><MessageCircle size={32} /></a>}
+            {professorProfile?.telegramUrl && <a href={professorProfile.telegramUrl} target="_blank" rel="noopener noreferrer" className="bg-blue-500 hover:bg-blue-600 p-4 rounded-full transition" title="Telegram"><Send size={32} /></a>}
+            {professorProfile?.tiktokUrl && <a href={professorProfile.tiktokUrl} target="_blank" rel="noopener noreferrer" className="bg-black hover:bg-gray-800 p-4 rounded-full transition" title="TikTok"><img src="/tiktok-logo.png" alt="TikTok" className="w-8 h-8" /></a>}
+            {professorProfile?.kwaiUrl && <a href={professorProfile.kwaiUrl} target="_blank" rel="noopener noreferrer" className="bg-orange-500 hover:bg-orange-600 p-4 rounded-full transition flex items-center justify-center" title="Kwai"><img src="/kwai-logo.webp" alt="Kwai" className="w-10 h-10 object-contain" style={{backgroundColor: '#f8f7f7'}} /></a>}
+            {professorProfile?.blogUrl && <a href={professorProfile.blogUrl} target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 p-4 rounded-full transition" title="Blog"><BookOpen size={32} /></a>}
           </div>
         </div>
       </section>
