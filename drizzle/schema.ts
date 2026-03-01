@@ -117,6 +117,8 @@ export const professorProfile = mysqlTable("professorProfile", {
   youtubeUrl: varchar("youtubeUrl", { length: 500 }),
   whatsappUrl: varchar("whatsappUrl", { length: 500 }),
   telegramUrl: varchar("telegramUrl", { length: 500 }),
+  tiktokUrl: varchar("tiktokUrl", { length: 500 }),
+  kwaiUrl: varchar("kwaiUrl", { length: 500 }),
   blogUrl: varchar("blogUrl", { length: 500 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

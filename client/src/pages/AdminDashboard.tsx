@@ -1,7 +1,10 @@
-import { useState } from "react";
+"use client";
+
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Users, FileText, Settings, LogOut, Plus, Trash2, Edit2 } from "lucide-react";
+import { Users, FileText, Settings, LogOut, Plus, Trash2, Edit2, AlertCircle } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 const CATEGORIES = [
   "Matemática",
@@ -13,23 +16,6 @@ const CATEGORIES = [
   "Biologia",
   "Inglês",
   "Inteligência Artificial",
-];
-
-const MOCK_MATERIALS = [
-  {
-    id: 1,
-    title: "Álgebra Básica - Aula 1",
-    category: "Matemática",
-    date: "20/02/2024",
-    size: "2.5 MB",
-  },
-  {
-    id: 2,
-    title: "Literatura Brasileira - Modernismo",
-    category: "Português",
-    date: "19/02/2024",
-    size: "4.2 MB",
-  },
 ];
 
 const MOCK_STUDENTS = [
@@ -58,22 +44,123 @@ export default function AdminDashboard() {
     kwai: "",
     blog: "",
   });
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadMessage, setUploadMessage] = useState("");
 
-  const handleLogout = () => {
+  // tRPC queries and mutations
+  const { data: profile, isLoading: profileLoading } = trpc.professor.getProfile.useQuery();
+  const { data: materials, isLoading: materialsLoading, refetch: refetchMaterials } = trpc.professor.getMaterials.useQuery();
+  const { data: categories } = trpc.professor.getCategories.useQuery();
+
+  const updateProfileMutation = trpc.professor.updateProfile.useMutation({
+    onSuccess: () => {
+      setSaveMessage("✓ Configurações salvas com sucesso!");
+      setTimeout(() => setSaveMessage(""), 3000);
+    },
+    onError: (error) => {
+      setSaveMessage(`✗ Erro ao salvar: ${error.message}`);
+    },
+  });
+
+  const createMaterialMutation = trpc.professor.createMaterial.useMutation({
+    onSuccess: () => {
+      setUploadMessage("✓ Material adicionado com sucesso!");
+      setShowNewMaterialModal(false);
+      setNewMaterial({ title: "", description: "", category: "Matemática", file: null });
+      refetchMaterials();
+      setTimeout(() => setUploadMessage(""), 3000);
+    },
+    onError: (error) => {
+      setUploadMessage(`✗ Erro ao adicionar material: ${error.message}`);
+    },
+  });
+
+  const deleteMaterialMutation = trpc.professor.deleteMaterial.useMutation({
+    onSuccess: () => {
+      refetchMaterials();
+    },
+    onError: (error) => {
+      setUploadMessage(`✗ Erro ao deletar material: ${error.message}`);
+    },
+  });
+
+  // Load profile data when component mounts
+  useEffect(() => {
+    if (profile) {
+      setProfessorInfo({
+        name: "Jorge Pedro Martingil Magalhães",
+        bio: profile.bio || "",
+        instagram: profile.instagramUrl || "",
+        youtube: profile.youtubeUrl || "",
+        whatsapp: profile.whatsappUrl || "",
+        telegram: profile.telegramUrl || "",
+        tiktok: profile.tiktokUrl || "",
+        kwai: profile.kwaiUrl || "",
+        blog: profile.blogUrl || "",
+      });
+    }
+  }, [profile]);
+
+  const handleLogout = async () => {
+    try {
+      await trpc.auth.logout.useMutation().mutateAsync();
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
     window.location.href = "/";
   };
 
-  const handleAddMaterial = () => {
-    if (newMaterial.title && newMaterial.category && newMaterial.file) {
-      console.log("Material adicionado:", newMaterial);
-      setShowNewMaterialModal(false);
-      setNewMaterial({ title: "", description: "", category: "Matemática", file: null });
+  const handleAddMaterial = async () => {
+    if (!newMaterial.title || !newMaterial.category || !newMaterial.file) {
+      setUploadMessage("✗ Preencha todos os campos obrigatórios");
+      return;
+    }
+
+    setIsUploading(true);
+    try {
+      // In a real app, you would upload the file to S3 first
+      // For now, we'll create a mock file URL
+      const fileUrl = URL.createObjectURL(newMaterial.file);
+      
+      const categoryId = categories?.find(c => c.name === newMaterial.category)?.id || 1;
+
+      await createMaterialMutation.mutateAsync({
+        title: newMaterial.title,
+        description: newMaterial.description,
+        categoryId,
+        fileUrl,
+        fileKey: `materials/${Date.now()}-${newMaterial.file.name}`,
+        fileName: newMaterial.file.name,
+        fileSize: newMaterial.file.size,
+      });
+    } catch (error) {
+      console.error("Error uploading material:", error);
+    } finally {
+      setIsUploading(false);
     }
   };
 
-  const handleSaveSettings = () => {
-    console.log("Configurações salvas:", professorInfo);
-    alert("Configurações salvas com sucesso!");
+  const handleSaveSettings = async () => {
+    setIsSaving(true);
+    try {
+      await updateProfileMutation.mutateAsync({
+        name: professorInfo.name,
+        bio: professorInfo.bio,
+        instagramUrl: professorInfo.instagram,
+        youtubeUrl: professorInfo.youtube,
+        whatsappUrl: professorInfo.whatsapp,
+        telegramUrl: professorInfo.telegram,
+        tiktokUrl: professorInfo.tiktok,
+        kwaiUrl: professorInfo.kwai,
+        blogUrl: professorInfo.blog,
+      });
+    } catch (error) {
+      console.error("Error saving settings:", error);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -98,77 +185,62 @@ export default function AdminDashboard() {
 
       {/* Tabs */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto flex gap-8 px-6">
-          <button
+        <div className="max-w-7xl mx-auto flex gap-4 px-6">
+          <Button
             onClick={() => setActiveTab("dashboard")}
-            className={`py-4 px-2 font-medium border-b-2 transition ${
-              activeTab === "dashboard"
-                ? "border-sky-600 text-sky-600"
-                : "border-transparent text-gray-600 hover:text-sky-600"
-            }`}
+            variant={activeTab === "dashboard" ? "default" : "ghost"}
+            className={activeTab === "dashboard" ? "bg-sky-600 text-white" : ""}
           >
-            <FileText className="inline mr-2" size={20} />
             Dashboard
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => setActiveTab("materials")}
-            className={`py-4 px-2 font-medium border-b-2 transition ${
-              activeTab === "materials"
-                ? "border-sky-600 text-sky-600"
-                : "border-transparent text-gray-600 hover:text-sky-600"
-            }`}
+            variant={activeTab === "materials" ? "default" : "ghost"}
+            className={activeTab === "materials" ? "bg-sky-600 text-white" : ""}
           >
-            <FileText className="inline mr-2" size={20} />
             Materiais
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => setActiveTab("students")}
-            className={`py-4 px-2 font-medium border-b-2 transition ${
-              activeTab === "students"
-                ? "border-sky-600 text-sky-600"
-                : "border-transparent text-gray-600 hover:text-sky-600"
-            }`}
+            variant={activeTab === "students" ? "default" : "ghost"}
+            className={activeTab === "students" ? "bg-sky-600 text-white" : ""}
           >
-            <Users className="inline mr-2" size={20} />
             Alunos
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={() => setActiveTab("settings")}
-            className={`py-4 px-2 font-medium border-b-2 transition ${
-              activeTab === "settings"
-                ? "border-sky-600 text-sky-600"
-                : "border-transparent text-gray-600 hover:text-sky-600"
-            }`}
+            variant={activeTab === "settings" ? "default" : "ghost"}
+            className={activeTab === "settings" ? "bg-sky-600 text-white" : ""}
           >
-            <Settings className="inline mr-2" size={20} />
             Configurações
-          </button>
+          </Button>
         </div>
       </div>
 
-      {/* Content */}
+      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
         {/* Dashboard Tab */}
         {activeTab === "dashboard" && (
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <Card className="p-6 bg-white border-l-4 border-sky-600">
-              <div className="text-gray-600 text-sm mb-2">Total de Alunos</div>
-              <div className="text-3xl font-bold text-sky-600">{MOCK_STUDENTS.length}</div>
-            </Card>
-            <Card className="p-6 bg-white border-l-4 border-green-600">
-              <div className="text-gray-600 text-sm mb-2">Alunos Aprovados</div>
-              <div className="text-3xl font-bold text-green-600">
-                {MOCK_STUDENTS.filter((s) => s.status === "approved").length}
-              </div>
-            </Card>
-            <Card className="p-6 bg-white border-l-4 border-amber-600">
-              <div className="text-gray-600 text-sm mb-2">Materiais Publicados</div>
-              <div className="text-3xl font-bold text-amber-600">{MOCK_MATERIALS.length}</div>
-            </Card>
-            <Card className="p-6 bg-white border-l-4 border-purple-600">
-              <div className="text-gray-600 text-sm mb-2">Notificações Enviadas</div>
-              <div className="text-3xl font-bold text-purple-600">12</div>
-            </Card>
+          <div>
+            <h2 className="text-2xl font-bold text-sky-900 mb-6">Dashboard</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="p-6 border-l-4 border-l-sky-600">
+                <div className="text-sm text-gray-600 mb-2">Total de Alunos</div>
+                <div className="text-3xl font-bold text-sky-600">3</div>
+              </Card>
+              <Card className="p-6 border-l-4 border-l-green-600">
+                <div className="text-sm text-gray-600 mb-2">Alunos Aprovados</div>
+                <div className="text-3xl font-bold text-green-600">2</div>
+              </Card>
+              <Card className="p-6 border-l-4 border-l-orange-600">
+                <div className="text-sm text-gray-600 mb-2">Materiais Publicados</div>
+                <div className="text-3xl font-bold text-orange-600">{materials?.length || 0}</div>
+              </Card>
+              <Card className="p-6 border-l-4 border-l-purple-600">
+                <div className="text-sm text-gray-600 mb-2">Notificações Enviadas</div>
+                <div className="text-3xl font-bold text-purple-600">12</div>
+              </Card>
+            </div>
           </div>
         )}
 
@@ -179,24 +251,30 @@ export default function AdminDashboard() {
               <h2 className="text-2xl font-bold text-sky-900">Materiais</h2>
               <Button
                 onClick={() => setShowNewMaterialModal(true)}
-                className="bg-amber-400 text-sky-900 hover:bg-amber-500"
+                className="bg-sky-600 hover:bg-sky-700 text-white"
               >
-                <Plus size={20} className="mr-2" />
+                <Plus size={18} className="mr-2" />
                 Novo Material
               </Button>
             </div>
 
-            {/* Modal Novo Material */}
+            {uploadMessage && (
+              <Card className="p-4 mb-6 bg-blue-50 border-l-4 border-l-blue-600">
+                <p className="text-sm text-blue-800">{uploadMessage}</p>
+              </Card>
+            )}
+
+            {/* New Material Modal */}
             {showNewMaterialModal && (
               <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                <Card className="bg-white p-8 rounded-lg max-w-md w-full">
-                  <h3 className="text-xl font-bold mb-6">Novo Material</h3>
+                <Card className="p-8 max-w-md w-full mx-4">
+                  <h3 className="text-xl font-bold mb-6">Adicionar Novo Material</h3>
 
                   <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2">Título do Material *</label>
+                    <label className="block text-sm font-medium mb-2">Título *</label>
                     <input
                       type="text"
-                      placeholder="Ex: Álgebra Básica - Aula 1"
+                      placeholder="Título do material"
                       value={newMaterial.title}
                       onChange={(e) => setNewMaterial({ ...newMaterial, title: e.target.value })}
                       className="w-full border border-gray-300 rounded px-3 py-2"
@@ -253,36 +331,50 @@ export default function AdminDashboard() {
                     </Button>
                     <Button
                       onClick={handleAddMaterial}
+                      disabled={isUploading}
                       className="flex-1 bg-sky-600 hover:bg-sky-700"
                     >
-                      Adicionar Material
+                      {isUploading ? "Enviando..." : "Adicionar Material"}
                     </Button>
                   </div>
                 </Card>
               </div>
             )}
 
-            {/* Lista de Materiais */}
-            <div className="space-y-4">
-              {MOCK_MATERIALS.map((material) => (
-                <Card key={material.id} className="p-6 flex justify-between items-center">
-                  <div>
-                    <h3 className="font-bold text-lg">{material.title}</h3>
-                    <p className="text-sm text-gray-600">
-                      Categoria: {material.category} | Tamanho: {material.size} | Publicado: {material.date}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm">
-                      <Edit2 size={18} />
-                    </Button>
-                    <Button variant="outline" size="sm" className="text-red-600">
-                      <Trash2 size={18} />
-                    </Button>
-                  </div>
-                </Card>
-              ))}
-            </div>
+            {/* Materials List */}
+            {materialsLoading ? (
+              <p className="text-gray-600">Carregando materiais...</p>
+            ) : materials && materials.length > 0 ? (
+              <div className="space-y-4">
+                {materials.map((material) => (
+                  <Card key={material.id} className="p-6 flex justify-between items-center">
+                    <div>
+                      <h3 className="font-bold text-lg">{material.title}</h3>
+                      <p className="text-sm text-gray-600">
+                        Tamanho: {material.fileSize ? (material.fileSize / 1024 / 1024).toFixed(1) : "0"} MB | Publicado: {new Date(material.publishedAt).toLocaleDateString("pt-BR")}
+                      </p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm">
+                        <Edit2 size={18} />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="text-red-600"
+                        onClick={() => deleteMaterialMutation.mutate({ id: material.id })}
+                      >
+                        <Trash2 size={18} />
+                      </Button>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <Card className="p-6 text-center text-gray-600">
+                Nenhum material publicado ainda
+              </Card>
+            )}
           </div>
         )}
 
@@ -329,6 +421,12 @@ export default function AdminDashboard() {
         {activeTab === "settings" && (
           <div className="max-w-2xl">
             <h2 className="text-2xl font-bold text-sky-900 mb-6">Configurações</h2>
+
+            {saveMessage && (
+              <Card className="p-4 mb-6 bg-blue-50 border-l-4 border-l-blue-600">
+                <p className="text-sm text-blue-800">{saveMessage}</p>
+              </Card>
+            )}
 
             <Card className="p-6 space-y-6">
               <div>
@@ -437,9 +535,10 @@ export default function AdminDashboard() {
 
               <Button
                 onClick={handleSaveSettings}
+                disabled={isSaving}
                 className="w-full bg-sky-600 hover:bg-sky-700 text-white py-2"
               >
-                Salvar Alterações
+                {isSaving ? "Salvando..." : "Salvar Alterações"}
               </Button>
             </Card>
           </div>

@@ -4,61 +4,61 @@ import { Instagram, Youtube, MessageCircle, Send, BookOpen, Star } from "lucide-
 import { useEffect, useState } from "react";
 
 const testimonials = [
-  // EsPCEX (Exército)
+  // Exército
   {
-    name: "Fernanda Costa Oliveira",
-    force: "EsPCEX - Exército Brasileiro",
-    testimonial: "As aulas de Física do Professor Jorge me prepararam perfeitamente para a EsPCEX. Consegui passar em primeiro lugar na minha turma!",
+    name: "Fernanda Oliveira",
+    force: "Exército Brasileiro",
+    testimonial: "As aulas de Física do Professor Jorge me prepararam perfeitamente. Consegui passar em primeiro lugar na minha turma!",
     image: "👩‍🎓"
   },
   {
-    name: "Lucas Martins Pereira",
-    force: "EsSA - Exército Brasileiro",
-    testimonial: "Excelente professor! Sua metodologia de ensino é muito clara e objetiva. Consegui minha aprovação na EsSA graças ao seu dedicado acompanhamento.",
+    name: "Lucas Pereira",
+    force: "Exército Brasileiro",
+    testimonial: "Excelente professor! Sua metodologia de ensino é muito clara e objetiva. Consegui minha aprovação graças ao seu dedicado acompanhamento.",
     image: "👨‍🎓"
   },
-  // EEAR (Aeronáutica)
+  // Força Aérea Brasileira
   {
-    name: "Beatriz Rodrigues Santos",
-    force: "EEAR - Força Aérea Brasileira",
-    testimonial: "Professor Jorge é um excelente educador! Suas aulas de Química foram decisivas para minha aprovação na EEAR. Muito obrigada!",
+    name: "Beatriz Santos",
+    force: "Força Aérea Brasileira",
+    testimonial: "Professor Jorge é um excelente educador! Suas aulas de Química foram decisivas para minha aprovação. Muito obrigada!",
     image: "👩‍🎓"
   },
   {
-    name: "Rafael Gonçalves Lima",
-    force: "AFA - Força Aérea Brasileira",
-    testimonial: "Aprovado na AFA! O Professor Jorge me ajudou a dominar conteúdos difíceis com uma didática incrível. Recomendo para todos!",
+    name: "Rafael Lima",
+    force: "Força Aérea Brasileira",
+    testimonial: "Aprovado! O Professor Jorge me ajudou a dominar conteúdos difíceis com uma didática incrível. Recomendo para todos!",
     image: "👨‍🎓"
   },
   {
-    name: "Amanda Ferreira Alves",
-    force: "EEAR - Força Aérea Brasileira",
-    testimonial: "As aulas de Inglês e Física do Professor Jorge foram essenciais para minha aprovação na EEAR. Muito grato pela paciência e dedicação!",
+    name: "Amanda Alves",
+    force: "Força Aérea Brasileira",
+    testimonial: "As aulas de Inglês e Física do Professor Jorge foram essenciais para minha aprovação. Muito grato pela paciência e dedicação!",
     image: "👩‍🎓"
   },
-  // Marinha
+  // Marinha do Brasil
   {
-    name: "Mariana Souza Dias",
-    force: "EFOMM - Marinha Mercante",
-    testimonial: "Professor Jorge é dedicado e comprometido com o sucesso de seus alunos. Fui aprovada na EFOMM e devo muito a ele!",
+    name: "Mariana Dias",
+    force: "Marinha do Brasil",
+    testimonial: "Professor Jorge é dedicado e comprometido com o sucesso de seus alunos. Fui aprovada e devo muito a ele!",
     image: "👩‍🎓"
   },
   {
-    name: "Gustavo Mendes Costa",
-    force: "Colégio Naval - Marinha do Brasil",
-    testimonial: "Excelente professor! Sua metodologia e dedicação me ajudaram a passar no Colégio Naval. Muito obrigado por tudo!",
+    name: "Gustavo Costa",
+    force: "Marinha do Brasil",
+    testimonial: "Excelente professor! Sua metodologia e dedicação me ajudaram a passar. Muito obrigado por tudo!",
     image: "👨‍🎓"
   },
   {
-    name: "Diego Silva Santos",
-    force: "Fuzileiros Navais - Marinha do Brasil",
-    testimonial: "Professor Jorge me preparou muito bem para os Fuzileiros Navais! Suas aulas de Condição Física e Conhecimentos Gerais foram essenciais!",
+    name: "Diego Santos",
+    force: "Marinha do Brasil",
+    testimonial: "Professor Jorge me preparou muito bem! Suas aulas foram essenciais para minha aprovação. Recomendo muito!",
     image: "👨‍🎓"
   },
   {
-    name: "Thiago Oliveira Rocha",
-    force: "Aprendiz Marinheiro - Marinha do Brasil",
-    testimonial: "Muito obrigado Professor Jorge! Suas aulas me ajudaram a passar no concurso de Aprendiz Marinheiro. Recomendo muito seu trabalho!",
+    name: "Thiago Rocha",
+    force: "Marinha do Brasil",
+    testimonial: "Muito obrigado Professor Jorge! Suas aulas me ajudaram a passar no concurso. Recomendo muito seu trabalho!",
     image: "👨‍🎓"
   }
 ];

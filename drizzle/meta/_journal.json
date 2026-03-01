@@ -22,6 +22,13 @@
       "when": 1771878969838,
       "tag": "0002_wakeful_thundra",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1772373034799,
+      "tag": "0003_rapid_deadpool",
+      "breakpoints": true
     }
   ]
 }
