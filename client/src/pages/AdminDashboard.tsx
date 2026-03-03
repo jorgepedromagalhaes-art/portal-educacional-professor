@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -273,7 +274,10 @@ export default function AdminDashboard() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Materiais</h2>
               <Button
-                onClick={() => setShowNewMaterialModal(true)}
+                onClick={() => {
+                  console.log('Clicou em Novo Material');
+                  setShowNewMaterialModal(true);
+                }}
                 className="bg-sky-600 hover:bg-sky-700"
               >
                 <Plus size={18} className="mr-2" />
