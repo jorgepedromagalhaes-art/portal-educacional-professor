@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Users, FileText, Settings, LogOut, Plus, Trash2, Edit2, AlertCircle } from "lucide-react";
+import { Users, FileText, Settings, LogOut, Plus, Trash2, Edit2, AlertCircle, Download } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
 const CATEGORIES = [
@@ -159,6 +159,17 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleDownloadMaterial = (material: any) => {
+    if (material.fileUrl) {
+      const link = document.createElement("a");
+      link.href = material.fileUrl;
+      link.download = material.title + ".pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
@@ -271,6 +282,13 @@ export default function AdminDashboard() {
                       </p>
                     </div>
                     <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleDownloadMaterial(material)}
+                      >
+                        <Download size={18} />
+                      </Button>
                       <Button variant="outline" size="sm">
                         <Edit2 size={18} />
                       </Button>
