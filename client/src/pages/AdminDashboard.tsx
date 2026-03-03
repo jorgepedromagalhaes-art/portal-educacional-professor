@@ -44,6 +44,7 @@ export default function AdminDashboard() {
   });
 
   // tRPC queries and mutations
+  const utils = trpc.useUtils();
   const { data: profile } = trpc.professor.getProfile.useQuery();
   const { data: materials } = trpc.professor.getMaterials.useQuery();
   const { data: categories } = trpc.professor.getCategories.useQuery();
@@ -63,6 +64,7 @@ export default function AdminDashboard() {
       setShowNewMaterialModal(false);
       setNewMaterial({ title: "", description: "", categoryId: 0, file: null });
       setSelectedCategory(0);
+      utils.professor.getMaterials.invalidate();
     },
     onError: (error) => {
       setUploadMessage(`✗ Erro ao adicionar material: ${error.message}`);
@@ -72,6 +74,7 @@ export default function AdminDashboard() {
   const deleteMaterialMutation = trpc.professor.deleteMaterial.useMutation({
     onSuccess: () => {
       setUploadMessage("✓ Material deletado com sucesso!");
+      utils.professor.getMaterials.invalidate();
     },
     onError: (error) => {
       setUploadMessage(`✗ Erro ao deletar material: ${error.message}`);
@@ -160,13 +163,26 @@ export default function AdminDashboard() {
   };
 
   const handleDownloadMaterial = (material: any) => {
-    if (material.fileUrl) {
+    window.alert("Clicou em download: " + material.title);
+    console.log("Download material:", material);
+    if (!material.fileUrl) {
+      console.error("No fileUrl for material:", material);
+      alert("Arquivo não disponível para download");
+      return;
+    }
+    try {
       const link = document.createElement("a");
       link.href = material.fileUrl;
       link.download = material.title + ".pdf";
+      link.style.display = "none";
       document.body.appendChild(link);
       link.click();
-      document.body.removeChild(link);
+      setTimeout(() => {
+        document.body.removeChild(link);
+      }, 100);
+    } catch (error) {
+      console.error("Download error:", error);
+      alert("Erro ao baixar arquivo");
     }
   };
 
