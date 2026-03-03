@@ -24,9 +24,10 @@ export default function AdminDashboard() {
   const [newMaterial, setNewMaterial] = useState({
     title: "",
     description: "",
-    category: "",
+    categoryId: 0,
     file: null as File | null,
   });
+  const [selectedCategory, setSelectedCategory] = useState<number>(0);
   const [uploadMessage, setUploadMessage] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -60,7 +61,8 @@ export default function AdminDashboard() {
     onSuccess: () => {
       setUploadMessage("✓ Material adicionado com sucesso!");
       setShowNewMaterialModal(false);
-      setNewMaterial({ title: "", description: "", category: "", file: null });
+      setNewMaterial({ title: "", description: "", categoryId: 0, file: null });
+      setSelectedCategory(0);
     },
     onError: (error) => {
       setUploadMessage(`✗ Erro ao adicionar material: ${error.message}`);
@@ -103,7 +105,7 @@ export default function AdminDashboard() {
   };
 
   const handleAddMaterial = async () => {
-    if (!newMaterial.title || !newMaterial.category || !newMaterial.file) {
+    if (!newMaterial.title || !selectedCategory || !newMaterial.file) {
       setUploadMessage("✗ Preencha todos os campos obrigatórios");
       return;
     }
@@ -111,15 +113,11 @@ export default function AdminDashboard() {
     setIsUploading(true);
     try {
       const arrayBuffer = await newMaterial.file.arrayBuffer();
-      const fileBuffer = Buffer.from(arrayBuffer);
-      
-      const categoryId = categories?.find(c => c.name === newMaterial.category)?.id || 1;
-
       await createMaterialMutation.mutateAsync({
         title: newMaterial.title,
         description: newMaterial.description,
-        categoryId,
-        fileBuffer: fileBuffer as any,
+        categoryId: selectedCategory,
+        fileBuffer: new Uint8Array(arrayBuffer),
         fileName: newMaterial.file.name,
         fileSize: newMaterial.file.size,
       });
@@ -325,14 +323,18 @@ export default function AdminDashboard() {
                     <div>
                       <label className="block text-sm font-medium mb-2">Categoria *</label>
                       <select
-                        value={newMaterial.category}
-                        onChange={(e) => setNewMaterial({ ...newMaterial, category: e.target.value })}
+                        value={selectedCategory || ""}
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value);
+                          console.log('Category selected:', val);
+                          setSelectedCategory(val);
+                        }}
                         className="w-full border border-gray-300 rounded p-2"
                       >
                         <option value="">Selecione uma categoria</option>
-                        {CATEGORIES.map((cat) => (
-                          <option key={cat} value={cat}>
-                            {cat}
+                        {categories?.map((cat) => (
+                          <option key={cat.id} value={cat.id}>
+                            {cat.name}
                           </option>
                         ))}
                       </select>
@@ -340,15 +342,12 @@ export default function AdminDashboard() {
 
                     <div>
                       <label className="block text-sm font-medium mb-2">Arquivo PDF *</label>
-                      <label className="border-2 border-dashed border-gray-300 rounded p-4 cursor-pointer hover:border-sky-600 block text-center">
-                        <input
-                          type="file"
-                          accept=".pdf"
-                          onChange={(e) => setNewMaterial({ ...newMaterial, file: e.target.files?.[0] || null })}
-                          className="hidden"
-                        />
-                        Clique para selecionar um arquivo PDF
-                      </label>
+                      <input
+                        type="file"
+                        accept=".pdf"
+                        onChange={(e) => setNewMaterial({ ...newMaterial, file: e.target.files?.[0] || null })}
+                        className="w-full border border-gray-300 rounded p-2"
+                      />
                       {newMaterial.file && <p className="text-sm text-green-600 mt-2">✓ {newMaterial.file.name}</p>}
                     </div>
 

@@ -43,9 +43,12 @@ export default function StudentDashboard() {
       const link = document.createElement("a");
       link.href = material.fileUrl;
       link.download = material.fileName || "material.pdf";
+      link.target = "_blank";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    } else {
+      console.error("Arquivo não disponível para download", material);
     }
   };
 
@@ -148,14 +151,23 @@ export default function StudentDashboard() {
                         Tamanho: {material.fileSize ? (material.fileSize / 1024 / 1024).toFixed(1) : "0"} MB
                       </p>
                     </div>
-                    <Button
-                      className="bg-sky-600 text-white hover:bg-sky-700 whitespace-nowrap"
-                      onClick={() => handleDownload(material)}
-                      disabled={!material.fileUrl}
-                    >
-                      <Download className="w-4 h-4 mr-2" />
-                      Download
-                    </Button>
+                    {material.fileUrl ? (
+                      <Button
+                        className="bg-sky-600 text-white hover:bg-sky-700 whitespace-nowrap"
+                        onClick={() => handleDownload(material)}
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Download
+                      </Button>
+                    ) : (
+                      <Button
+                        className="bg-gray-400 text-white cursor-not-allowed whitespace-nowrap"
+                        disabled
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Indisponível
+                      </Button>
+                    )}
                   </div>
                 </Card>
               );
