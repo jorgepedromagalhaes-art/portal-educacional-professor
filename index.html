@@ -408,7 +408,7 @@
                                 item.innerHTML = `
                                     <div class="arquivo-info"><i class="fas ${icone}"></i><span class="arquivo-nome">${arq.nome}</span></div>
                                     <div class="arquivo-acoes">
-                                        <button class="btn-drive" onclick="window.open('${arq.link}','_blank')"><i class="fab fa-google-drive"></i> Abrir no Drive</button>
+                                        <button class="btn-drive" onclick="window.open('${arq.link}','_blank')"><i class="fab fa-google-drive"></i> Abrir material</button>
                                     </div>
                                 `;
                                 listaDiv.appendChild(item);
@@ -458,6 +458,7 @@
             if(!listaDiv) return;
             const arquivos = arquivosPorCategoria[categoria] || [];
             if(arquivos.length === 0){
+                if(listaDiv.querySelector(".arquivo-item")) return;
                 listaDiv.innerHTML = `<div style="padding:1rem; text-align:center; background:#0a1222; border-radius:1rem;">📭 Nenhum arquivo disponível.</div>`;
                 return;
             }
