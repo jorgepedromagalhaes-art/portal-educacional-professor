@@ -169,6 +169,28 @@
             ],
             "ia": [
                 {nome:"🤖 Curso de IA — Módulo 1: Falar com a IA, o pedido certo (prompts)", link:"materiais/modulo-01.pdf", premium:false}
+],
+            "materiais_gratis": [
+                {nome:"🎁 Fórmulas de Matemática — 1 página (GRÁTIS)", link:"materiais/formulas-matematica-1-pagina.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 1º Ano: 10 questões comentadas", link:"materiais/amostra-mat-1ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 1º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-1ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 1º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-1ano.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 2º Ano: 10 questões comentadas", link:"materiais/amostra-mat-2ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 2º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-2ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 2º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-2ano.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 3º Ano: 10 questões comentadas", link:"materiais/amostra-mat-3ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 3º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-3ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 3º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-3ano.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 4º Ano: 10 questões comentadas", link:"materiais/amostra-mat-4ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 4º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-4ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 4º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-4ano.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 5º Ano: 10 questões comentadas", link:"materiais/amostra-mat-5ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 5º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-5ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 5º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-5ano.pdf", premium:false},
+                {nome:"📐 AMOSTRA GRÁTIS — Matemática 6º Ano: 10 questões comentadas", link:"materiais/amostra-mat-6ano.pdf", premium:false},
+                {nome:"🔬 AMOSTRA GRÁTIS — Ciências 6º Ano: 10 questões comentadas", link:"materiais/amostra-ciencias-6ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — IA para Crianças 6º Ano: 10 questões comentadas", link:"materiais/amostra-ia-criancas-6ano.pdf", premium:false},
+                {nome:"🤖 AMOSTRA GRÁTIS — Curso de IA Módulo 1: Aula 1 completa (prompts)", link:"materiais/amostra-curso-ia-modulo-01.pdf", premium:false}
             ]
         };
 
@@ -382,11 +404,12 @@
         function categoriaLiberada(cat) {
             if(modo === "admin") return true;
             if(categoriasSempreGratis.includes(cat)) return true;
+            if(categoriasGratis.includes(cat)) return true;
             if(!alunoLogado) return false;
             const aluno = alunos[alunoLogado.email];
             if(!aluno) return false;
             if(aluno.premium) return true;
-            return categoriasGratis.includes(cat);
+            return false;
         }
 
         function renderizarAbas() {
@@ -481,6 +504,7 @@
         function atualizarListaArquivos(categoria){
             const listaDiv = document.getElementById(`lista-${categoria}`);
             if(!listaDiv) return;
+            if(driveArquivos[categoria] && driveArquivos[categoria].length) return;
             const arquivos = arquivosPorCategoria[categoria] || [];
             if(arquivos.length === 0){
                 if(listaDiv.querySelector(".arquivo-item")) return;
