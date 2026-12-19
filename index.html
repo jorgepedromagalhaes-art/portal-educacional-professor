@@ -136,15 +136,40 @@
         let alunos = {};
         let alunoLogado = null;
 
-        const driveArquivos = {
+                const driveArquivos = {
             1: [
                 {nome:"📐 Matemática — 1º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-1ano.pdf", premium:false},
                 {nome:"🔬 Ciências — 1º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-1ano.pdf", premium:false},
                 {nome:"🤖 IA para Crianças — 1º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-1ano.pdf", premium:false}
             ],
+            2: [
+                {nome:"📐 Matemática — 2º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-2ano.pdf", premium:false},
+                {nome:"🔬 Ciências — 2º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-2ano.pdf", premium:false},
+                {nome:"🤖 IA para Crianças — 2º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-2ano.pdf", premium:false}
+            ],
+            3: [
+                {nome:"📐 Matemática — 3º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-3ano.pdf", premium:false},
+                {nome:"🔬 Ciências — 3º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-3ano.pdf", premium:false},
+                {nome:"🤖 IA para Crianças — 3º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-3ano.pdf", premium:false}
+            ],
+            4: [
+                {nome:"📐 Matemática — 4º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-4ano.pdf", premium:false},
+                {nome:"🔬 Ciências — 4º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-4ano.pdf", premium:false},
+                {nome:"🤖 IA para Crianças — 4º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-4ano.pdf", premium:false}
+            ],
+            5: [
+                {nome:"📐 Matemática — 5º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-5ano.pdf", premium:false},
+                {nome:"🔬 Ciências — 5º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-5ano.pdf", premium:false},
+                {nome:"🤖 IA para Crianças — 5º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-5ano.pdf", premium:false}
+            ],
+            6: [
+                {nome:"📐 Matemática — 6º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/mat-6ano.pdf", premium:true},
+                {nome:"🔬 Ciências — 6º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ciencias-6ano.pdf", premium:true},
+                {nome:"🤖 IA para Crianças — 6º Ano: 50 questões com teoria, dicas e comentários", link:"materiais/ia-criancas-6ano.pdf", premium:true}
+            ],
             "ia": [
                 {nome:"🤖 Curso de IA — Módulo 1: Falar com a IA, o pedido certo (prompts)", link:"materiais/modulo-01.pdf", premium:false}
-                            ]
+            ]
         };
 
         function carregarDados() {
