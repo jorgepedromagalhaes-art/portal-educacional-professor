@@ -420,7 +420,7 @@
             for(let cat of categorias){
                 const nome = nomesCategorias[cat];
                 const liberada = categoriaLiberada(cat);
-                const isActive = (cat === categoriaAtual) && liberada;
+                const isActive = (cat === categoriaAtual);
                 const tab = document.createElement("button");
                 let classeExtra = "";
                 if(cat === "enem") classeExtra = " categoria-especial";
@@ -429,15 +429,7 @@
                 if(cat === "materiais_gratis") classeExtra = " gratis-tab";
                 tab.className = "tab-serie" + (isActive ? " active" : "") + (!liberada ? " bloqueado" : "") + classeExtra;
                 tab.textContent = nome;
-                if(liberada){
-                    tab.onclick = ()=>{ categoriaAtual = cat; renderizarAbas(); };
-                } else {
-                    if(!alunoLogado){
-                        tab.onclick = ()=> alert("🔒 Faça login para acessar os cursos.");
-                    } else {
-                        tab.onclick = ()=> alert("🔒 Plano Grátis permite apenas séries 1º ao 5º ano + Materiais Grátis. Contrate Premium.");
-                    }
-                }
+                                tab.onclick = ()=>{ categoriaAtual = cat; renderizarAbas(); };
                 tabsContainer.appendChild(tab);
                 const painel = document.createElement("div");
                 painel.className = "serie-painel" + (isActive ? " active-painel" : "");
@@ -470,8 +462,24 @@
                         btnAnexar.onclick = () => anexarArquivo(cat);
                         painel.appendChild(btnAnexar);
                     }
-                } else {
-                    painel.innerHTML = `<div style="padding:2rem; text-align:center;">🔒 Conteúdo bloqueado. Contrate o Premium para acessar.</div>`;
+                                } else {
+                    const listaDiv = document.createElement("div");
+                    listaDiv.className = "lista-arquivos";
+                    if(driveArquivos[cat] && driveArquivos[cat].length){
+                        const nota = document.createElement("div");
+                        nota.style.cssText = "padding:1rem; text-align:center;";
+                        nota.textContent = "🔒 Materiais de aluno cadastrado Premium. Cadastre-se para acessar.";
+                        painel.appendChild(nota);
+                        driveArquivos[cat].forEach(arq => {
+                            const item = document.createElement("div");
+                            item.className = "arquivo-item";
+                            item.innerHTML = '<div class="arquivo-info"><i class="fas fa-lock"></i><span class="arquivo-nome">' + arq.nome + '</span></div><div class="arquivo-acoes"><button class="btn-drive" onclick="alert(\'🔒 Material Premium. Cadastre-se para acessar.\')"><i class="fas fa-lock"></i> Premium</button></div>';
+                            listaDiv.appendChild(item);
+                        });
+                        painel.appendChild(listaDiv);
+                    } else {
+                        painel.innerHTML = `<div style="padding:2rem; text-align:center;">🔒 Conteúdo bloqueado. Contrate o Premium para acessar.</div>`;
+                    }
                 }
                 paineisContainer.appendChild(painel);
             }
